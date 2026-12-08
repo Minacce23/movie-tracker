@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -965,7 +966,7 @@ function renderA24(){
     const yr = per.find(o=>o.y===y);
     return `<div class="a24-group"><b>${y}</b><span>${yr.seen} of ${yr.all} seen</span></div><div class="a24-list">` +
       items.map(o=>`<div class="a24-row" style="position:relative">${o.s
-        ? `<button type="button" class="a24-main" onclick="pickA24Date(${o.i})" aria-label="${o.d?'Change':'Add'} watch date for ${esc(o.f[0])}"><span class="a24-t">${esc(o.f[0])}</span><span class="a24-when">${o.d?'Seen '+fmtDate(o.d):'No date · <span style="color:var(--gold)">Tap to add a date</span>'}</span></button>${o.d?`<button type="button" class="a24-when a24-clear" onclick="setA24Date(${o.i},'')">No date</button>`:''}`
+        ? `<button type="button" class="a24-main" onclick="pickA24Date(${o.i})" aria-label="${o.d?'Change':'Add'} watch date for ${esc(o.f[0])}"><span class="a24-t">${esc(o.f[0])}</span><span class="a24-when">${o.d?'Seen '+fmtDate(o.d):'No date · <span style="color:var(--gold)">Tap to add a date</span>'}</span></button>`
         : `<div class="a24-main"><span class="a24-t">${esc(o.f[0])}</span></div>`}<button class="a24-tick ${o.s?'on':''}" aria-label="${o.s?'Seen: ':'Mark seen: '}${esc(o.f[0])}" onclick="toggleA24(${o.i})"><span>${o.s?IC_CHECK:''}</span></button></div>`).join('') + `</div>`;
   }).join('') || '<div class="empty-state"><p>No films here.</p></div>';
 
