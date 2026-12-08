@@ -1,17 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#0a0a0c">
+<meta name="theme-color" content="#0A0A0D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>My Movie Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #060608; --bg-card: #16161a; --bg-card-2: #1f1f25;
-    --gold: #e8b339; --red: #e23b4e; --red-deep: #7d1a26; --green: #3ad16f; --orange: #f0992e;
-    --text: #f4f1ea; --text-dim: #9b94ad; --text-faint: #5e5870; --border: #26262e; --shadow: rgba(0,0,0,.5);
+    --bg: #0A0A0D; --bg-card: #15151A; --bg-card-2: #1E1E25;
+    --gold: #F5B547; --red: #F5B547; --red-deep: #15151A; --green: #6FD69B; --orange: #F5B547; --danger: #FF7A66;
+    --text: #F3F0EA; --text-dim: #A8A3B3; --text-faint: #77727F; --border: #23232B; --track: #26262E; --shadow: rgba(0,0,0,0);
+    --display: 'Bricolage Grotesque', Inter, system-ui, sans-serif;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
@@ -131,20 +135,103 @@
   .bar-track { flex:1; height:14px; background:var(--bg-card-2); border-radius:7px; overflow:hidden; }
   .bar-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--red)); border-radius:7px; }
   .bar-num { width:22px; text-align:right; font-size:13px; font-weight:700; color:var(--text-dim); }
+  /* ---------- A24 tab ---------- */
+  .a24-btn { flex:0 0 auto; min-width:98px; }
+  .a24-btn.seen { background: rgba(58,209,111,.14); color: var(--green); border-color: rgba(58,209,111,.4); }
+  .a24-count { color: var(--text-faint); font-size: 12px; font-weight: 600; }
+
+  /* ---------- 2026 redesign ---------- */
+  body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding-bottom: 100px; }
+  .topbar { padding: 20px 20px 8px; justify-content: space-between; }
+  .icon-btn { width: 44px; height: 44px; border-radius: 14px; color: var(--text-dim); }
+  .icon-btn.add { background: var(--gold); color: #1A1206; box-shadow: none; }
+  .period-pill { flex: 0 1 auto; gap: 4px; padding: 4px; border-radius: 999px; color: var(--text); font-weight: 600; font-size: 14px; }
+  .period-pill .arrow { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 999px; color: var(--text-faint); padding: 0; }
+  .period-pill #periodLabel { min-width: 96px; text-align: center; }
+  .page-kicker { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-faint); padding: 16px 20px 0; }
+  .page-title { font-family: var(--display); font-size: 36px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; padding: 4px 20px 20px; }
+  .view { padding: 0 20px; }
+  .section-title { font-size: 12px; font-weight: 600; letter-spacing: .14em; color: var(--text-faint); margin: 26px 0 10px; }
+  .card, .tile { border-radius: 18px; box-shadow: none; }
+  .card { padding: 16px; }
+  .hero { background: var(--bg-card); border: 1px solid var(--border); border-radius: 24px; box-shadow: none; }
+  .hero .h-label { color: var(--text-dim); font-size: 13px; font-weight: 500; }
+  .hero .h-amount { font-family: var(--display); font-size: 44px; letter-spacing: -.03em; color: var(--gold) !important; margin-top: 8px; }
+  .hero .h-note { color: var(--text-faint); }
+  .tiles { gap: 10px; margin-top: 12px; }
+  .tile { padding: 16px; }
+  .tile .t-head { color: var(--text-dim) !important; font-size: 12.5px; font-weight: 500; margin-bottom: 6px; }
+  .tile .t-val { font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+  .week-card { margin-top: 12px; }
+  .pips { display: flex; gap: 6px; margin-top: 12px; } .pips span { flex: 1; height: 8px; border-radius: 4px; background: var(--track); } .pips span.on { background: var(--gold); }
+  .progress-bar { height: 10px; border: none; background: var(--track); }
+  .progress-fill, .bar-fill { background: var(--gold); }
+  .bar-track { background: var(--track); height: 8px; } .bar-fill { height: 8px; }
+  .kv { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .kv:last-child { border-bottom: none; } .kv span:first-child { color: var(--text-dim); } .kv span:last-child { font-weight: 600; text-align: right; }
+  .poster { width: 60px; height: 90px; border-radius: 10px; color: var(--text-faint); background: #22222A; }
+  .movie-title { font-size: 16px; }
+  .movie-meta { color: var(--text-faint); }
+  .badge { font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; padding: 3px 9px; border-radius: 999px; border: none !important; }
+  .badge.fmt, .badge.home { background: #22222A; color: #C9C4D2; }
+  .badge.alist { background: #2A2312; color: var(--gold); }
+  .badge.unseen { background: #1F1A2E; color: #C8B5FF; }
+  .mini-btn { border-radius: 10px; min-height: 36px; padding: 6px 12px; }
+  .mini-btn.danger { color: var(--danger); }
+  .chip { height: 36px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 999px; }
+  .chip.active, .seg-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .seg { border-radius: 14px; } .seg-btn { border-radius: 10px; }
+  .empty-state .big { opacity: .6; display: flex; justify-content: center; }
+  .btn { box-shadow: none !important; }
+  nav { background: rgba(15,15,19,.96); border-top-color: #1E1E25; }
+  nav button { color: var(--text-faint); font-size: 11px; }
+  nav button .ic { height: 22px; display: flex; align-items: center; }
+  nav button .ic.word { font-family: var(--display); font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+  nav button.active { color: var(--gold); }
+  input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+  .a24-hero-n { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .a24-cols { display: grid; gap: 5px; align-items: end; height: 112px; }
+  .a24-col { background: #2E2E37; border-radius: 4px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+  .a24-col div { background: var(--gold); }
+  .a24-yrs { display: grid; gap: 5px; margin-top: 8px; font-size: 10px; color: var(--text-faint); text-align: center; }
+  .a24-group { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 2px 8px; }
+  .a24-group b { font-family: var(--display); font-size: 20px; font-weight: 700; } .a24-group span { font-size: 13px; color: var(--text-faint); }
+  .a24-list { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 0 6px 0 18px; }
+  .a24-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; border-bottom: 1px solid var(--border); font-size: 15px; font-weight: 500; }
+  .a24-row:last-child { border-bottom: none; }
+  .a24-tick { width: 44px; height: 44px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; flex: 0 0 auto; }
+  .a24-tick span { width: 24px; height: 24px; border-radius: 999px; border: 1.8px solid #4A4754; display: flex; align-items: center; justify-content: center; color: #1A1206; }
+  .a24-tick.on span { background: var(--gold); border-color: var(--gold); }
+  .stats-pill { display: flex; align-items: center; justify-content: space-between; background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px; padding: 4px; margin-bottom: 14px; }
+  .stats-pill button { width: 40px; height: 40px; border-radius: 999px; border: none; background: transparent; color: var(--text-dim); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .stats-pill button:disabled { opacity: .25; cursor: default; }
+  .stats-pill b { font-weight: 600; font-size: 15px; }
+  #view-stats .bar-label { width: 46%; }
+  .bar-num { min-width: 22px; text-align: right; font-size: 13px; color: var(--text-dim); }
+  .top-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .top-row:last-child { border-bottom: none; }
+  .top-row .n { font-family: var(--display); font-weight: 800; font-size: 18px; color: var(--text-faint); width: 18px; }
+  .a24-when { background: none; border: none; padding: 2px 0 0; font: 500 12.5px Inter, sans-serif; color: var(--text-faint); cursor: pointer; text-align: left; }
+  .a24-when:hover { color: var(--gold); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
-    <button class="icon-btn" onclick="switchView('settings')">⚙️</button>
-    <div class="period-pill"><span class="arrow" onclick="stepPeriod(-1)">‹</span><span id="periodLabel">All Time</span><span class="arrow" onclick="stepPeriod(1)">›</span></div>
-    <button class="icon-btn add" onclick="openAdd()">+</button>
+    <button class="icon-btn" aria-label="Settings" onclick="switchView('settings')"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+    <div class="period-pill"><span class="arrow" onclick="stepPeriod(-1)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></span><span id="periodLabel">All Time</span><span class="arrow" onclick="stepPeriod(1)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span></div>
+    <button class="icon-btn add" aria-label="Log a movie" onclick="openAdd()"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
   </div>
+  <div class="page-kicker" id="pageKicker">AMC A-List</div>
   <h1 class="page-title" id="pageTitle">Home</h1>
 
   <section class="view active" id="view-home"><div id="dashBody"></div></section>
 
   <section class="view" id="view-movies"><div class="filter-bar" id="movieFilters"></div><div id="movieList"></div></section>
+
+  <section class="view" id="view-stats"><div id="statsBody"></div></section>
+
+  <section class="view" id="view-a24"><div id="a24Body"></div></section>
 
   <section class="view" id="view-watchlist"><div class="section-title">Want to see</div><div id="watchList"></div></section>
 
@@ -197,10 +284,10 @@
 
     <div id="seenFields">
       <div class="seg" id="segWhere">
-        <button type="button" class="seg-btn active" data-where="theater" onclick="setWhere('theater')">🎬 Theater</button>
-        <button type="button" class="seg-btn" data-where="home" onclick="setWhere('home')">🏠 At home</button>
+        <button type="button" class="seg-btn active" data-where="theater" onclick="setWhere('theater')">Theater</button>
+        <button type="button" class="seg-btn" data-where="home" onclick="setWhere('home')">At home</button>
       </div>
-      <label class="unseen-row" id="unseenRow"><span class="lt">🎭 Unseen Screening (mystery night)</span><input type="checkbox" id="fUnseen" style="width:auto;transform:scale(1.4)" onchange="onUnseenToggle()"></label>
+      <label class="unseen-row" id="unseenRow"><span class="lt">Unseen Screening (mystery night)</span><input type="checkbox" id="fUnseen" style="width:auto;transform:scale(1.4)" onchange="onUnseenToggle()"></label>
       <div class="tmdb-search-row">
         <input type="text" id="fTitle" placeholder="Movie title" autocomplete="off">
         <button class="tmdb-find" onclick="doTmdbSearch()" id="tmdbFindBtn">Find</button>
@@ -231,18 +318,20 @@
 </div>
 
 <nav>
-  <button class="active" data-view="home" onclick="switchView('home')"><span class="ic">🏠</span>Home</button>
-  <button data-view="movies" onclick="switchView('movies')"><span class="ic">🎞️</span>Movies</button>
-  <button data-view="watchlist" onclick="switchView('watchlist')"><span class="ic">📌</span>Watchlist</button>
-  <button data-view="theaters" onclick="switchView('theaters')"><span class="ic">🎦</span>Theaters</button>
-  <button data-view="settings" onclick="switchView('settings')"><span class="ic">⚙️</span>Settings</button>
+  <button class="active" data-view="home" onclick="switchView('home')"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg></span>Home</button>
+  <button data-view="movies" onclick="switchView('movies')"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M16 3v18M4 8h4M4 16h4M16 8h4M16 16h4"/></svg></span>Movies</button>
+  <button data-view="stats" onclick="switchView('stats')"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span>Stats</button>
+  <button data-view="a24" onclick="switchView('a24')"><span class="ic word">A24</span>A24</button>
+  <button data-view="watchlist" onclick="switchView('watchlist')"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg></span>Watchlist</button>
+  <button data-view="theaters" onclick="switchView('theaters')"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg></span>Theaters</button>
 </nav>
 
 <div class="toast" id="toast"></div>
 
 <script>
+const IC = {"film": "<svg aria-hidden=\"true\" width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 3v18M16 3v18M4 8h4M4 16h4M16 8h4M16 16h4\"/></svg>", "bookmark": "<svg aria-hidden=\"true\" width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 4h12v17l-6-4-6 4z\"/></svg>", "ticket": "<svg aria-hidden=\"true\" width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z\"/><path d=\"M14 6v12\" stroke-dasharray=\"2 2.5\"/></svg>", "mask": "<svg aria-hidden=\"true\" width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v6a8 8 0 0 1-16 0z\"/><path d=\"M8.5 10h1.5M14 10h1.5M9 14.5c1.8 1.4 4.2 1.4 6 0\"/></svg>", "calendar": "<svg aria-hidden=\"true\" width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"15\" rx=\"2\"/><path d=\"M4 10h16M9 3v4M15 3v4\"/></svg>"};
 const STORE_KEY = 'movieTracker_v2';
-const defaultState = { movies: [], watchlist: [], theaters: [], settings: { fee: 27.99, since: '', maxWeek: 4, avgTicket: 20.98, tmdbKey: '' } };
+const defaultState = { movies: [], watchlist: [], theaters: [], a24: {}, a24Dates: {}, settings: { fee: 27.99, since: '', maxWeek: 4, avgTicket: 20.98, tmdbKey: '' } };
 let state = load();
 let pickedStars = 0, currentFilter = 'all', periodIndex = 0, selectedTmdb = null;
 
@@ -251,7 +340,7 @@ function load() {
     const raw = localStorage.getItem(STORE_KEY) || localStorage.getItem('movieTracker_v1');
     if (!raw) return clone(defaultState);
     const s = JSON.parse(raw);
-    s.movies = s.movies || []; s.watchlist = s.watchlist || []; s.theaters = s.theaters || [];
+    s.movies = s.movies || []; s.watchlist = s.watchlist || []; s.theaters = s.theaters || []; s.a24 = s.a24 || {}; s.a24Dates = s.a24Dates || {};
     s.settings = Object.assign({}, defaultState.settings, s.settings || {});
     return s;
   } catch(e) { return clone(defaultState); }
@@ -280,9 +369,10 @@ function switchView(v){
   document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
   document.getElementById('view-'+v).classList.add('active');
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
-  document.getElementById('pageTitle').textContent={home:'Home',movies:'My Movies',watchlist:'Watchlist',theaters:'Theaters',settings:'Settings'}[v];
+  document.getElementById('pageTitle').textContent={home:'Home',movies:'My Movies',watchlist:'Watchlist',theaters:'Theaters',settings:'Settings',a24:'A24 Films',stats:'Stats'}[v];
+  document.getElementById('pageKicker').textContent={home:'AMC A-List',movies:state.movies.length+' logged',watchlist:'Want to see',theaters:'Where you watch',settings:'Your tracker',a24:'Films only',stats:'Your movie year'}[v];
   document.querySelector('.period-pill').style.visibility = v==='home'?'visible':'hidden';
-  if(v==='home')renderDash(); if(v==='movies'){buildFilters();renderMovies();} if(v==='watchlist')renderWatch(); if(v==='theaters')renderTheaters(); if(v==='settings')fillSettings();
+  if(v==='home')renderDash(); if(v==='movies'){buildFilters();renderMovies();} if(v==='watchlist')renderWatch(); if(v==='theaters')renderTheaters(); if(v==='a24')renderA24(); if(v==='stats')renderStats(); if(v==='settings')fillSettings();
   window.scrollTo(0,0);
 }
 let toastT;
@@ -310,35 +400,35 @@ function renderDash(){
   const maxWeek=state.settings.maxWeek||4;
 
   const r=38,circ=2*Math.PI*r,off=circ*(1-recoverPct/100);
-  const ringColor=recoverPct>=100?'var(--green)':'#ffffff';
+  const ringColor='var(--gold)';
 
   let html=`
-    ${!state.settings.since?`<div class="card" style="border-color:rgba(232,179,57,.45);background:rgba(232,179,57,.08);display:flex;gap:11px;align-items:center"><span style="font-size:20px">📅</span><div style="flex:1;font-size:13.5px;color:var(--text)">Set your <strong>A-List start date</strong> in Settings so these stats only count your A-List trips.</div><button class="mini-btn go" style="flex:0 0 auto" onclick="switchView('settings')">Set</button></div>`:''}
+    ${!state.settings.since?`<div class="card" style="border-color:rgba(232,179,57,.45);background:rgba(232,179,57,.08);display:flex;gap:11px;align-items:center"><span style="color:var(--gold);display:flex">${IC.calendar.replace(/40/g,'22')}</span><div style="flex:1;font-size:13.5px;color:var(--text)">Set your <strong>A-List start date</strong> in Settings so these stats only count your A-List trips.</div><button class="mini-btn go" style="flex:0 0 auto" onclick="switchView('settings')">Set</button></div>`:''}
     <div class="hero">
       <div>
-        <div class="h-label">A-List Savings So Far</div>
+        <div class="h-label">Saved so far</div>
         <div class="h-amount" style="color:${net>=0?'#fff':'#ffd2d8'}">${money(Math.max(0,net))}</div>
         <div class="h-note">${net>=0?`${money(ticketValue)} value vs ${money(fees)} in fees`:`${money(-net)} to break even (${money(ticketValue)} of ${money(fees)})`}</div>
       </div>
       <svg class="ring" width="100" height="100" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="9"/>
-        <circle cx="50" cy="50" r="${r}" fill="none" stroke="${ringColor}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 50 50)"/>
-        <text x="50" y="44" text-anchor="middle" fill="rgba(255,255,255,.65)" font-size="10" font-weight="600">VALUE</text>
-        <text x="50" y="60" text-anchor="middle" fill="#fff" font-size="19" font-weight="800">${recoverPct}%</text>
+        <circle cx="50" cy="50" r="${r}" fill="none" stroke="#26262E" stroke-width="8"/>
+        <circle cx="50" cy="50" r="${r}" fill="none" stroke="${ringColor}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 50 50)"/>
+        <text x="50" y="39" text-anchor="middle" fill="#8C8798" font-size="9.5" font-weight="700" letter-spacing="1.2">VALUE</text>
+        <text x="50" y="64" text-anchor="middle" fill="#F3F0EA" font-size="21" font-weight="800" font-family="Bricolage Grotesque, Inter, sans-serif">${recoverPct}%</text>
       </svg>
     </div>
     <div class="tiles">
-      <div class="tile green"><div class="t-head"><span class="ti">🎟️</span>Ticket Value</div><div class="t-val">${money(ticketValue)}</div></div>
-      <div class="tile green"><div class="t-head"><span class="ti">💳</span>${p.mode==='all'?'All Fees':'Month Fee'}</div><div class="t-val">${money(fees)}</div></div>
-      <div class="tile orange"><div class="t-head"><span class="ti">＄</span>Cost / Movie</div><div class="t-val">${count?money(costPerMovie):'–'}</div></div>
-      <div class="tile orange"><div class="t-head"><span class="ti">⏳</span>Cost / Hour</div><div class="t-val">${costPerHour?money(costPerHour):'–'}</div></div>
-      <div class="tile red"><div class="t-head"><span class="ti">🎬</span>Movies</div><div class="t-val">${count}</div></div>
-      <div class="tile red"><div class="t-head"><span class="ti">🕐</span>Hours Watched</div><div class="t-val">${totalMins?fmtHours(totalMins):'–'}</div></div>
+      <div class="tile green"><div class="t-head">Ticket value</div><div class="t-val">${money(ticketValue)}</div></div>
+      <div class="tile green"><div class="t-head">${p.mode==='all'?'All fees':'Month fee'}</div><div class="t-val">${money(fees)}</div></div>
+      <div class="tile orange"><div class="t-head">Cost per movie</div><div class="t-val">${count?money(costPerMovie):'–'}</div></div>
+      <div class="tile orange"><div class="t-head">Cost per hour</div><div class="t-val">${costPerHour?money(costPerHour):'–'}</div></div>
+      <div class="tile red"><div class="t-head">Movies</div><div class="t-val">${count}</div></div>
+      <div class="tile red"><div class="t-head">Hours watched</div><div class="t-val">${totalMins?fmtHours(totalMins):'–'}</div></div>
     </div>
     <div class="card week-card">
-      <div class="progress-label"><span>This week's movies</span><span>${thisWeek} / ${maxWeek}</span></div>
-      <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100,(thisWeek/maxWeek)*100)}%"></div></div>
-      <small class="hint" style="margin-top:8px">${thisWeek>=maxWeek?"Full weekly allowance used 🎉":(maxWeek-thisWeek)+' more included this week'}</small>
+      <div class="progress-label" style="font-size:14px;color:var(--text)"><span style="font-weight:600">This week</span><span style="color:var(--text-dim)"><strong style="color:var(--text)">${thisWeek}</strong> of ${maxWeek} included</span></div>
+      <div class="pips">${Array.from({length:maxWeek},(_,i)=>`<span class="${i<thisWeek?'on':''}"></span>`).join('')}</div>
+      <small class="hint" style="margin-top:10px">${thisWeek>=maxWeek?"Full weekly allowance used":(maxWeek-thisWeek)+' more included this week'}</small>
     </div>`;
 
   const rated=movies.filter(x=>x.rating); const avgRating=rated.length?(rated.reduce((s,x)=>s+x.rating,0)/rated.length):0;
@@ -347,15 +437,15 @@ function renderDash(){
   const unseenN=movies.filter(x=>x.unseen).length;
   const breakEven=(count&&ticketValue)?Math.ceil(fee/(ticketValue/count)):0;
   if(count){
-    html+=`<div class="card"><div class="section-title" style="margin:0 0 10px">Insights ${p.mode==='all'?'(all time)':'('+periodLabel(p)+')'}</div><div class="insight-text">
-      ${avgRating?`Average rating <strong>${avgRating.toFixed(1)} ★</strong>.<br>`:''}
-      ${topFmt?`Most-watched format <strong>${esc(topFmt[0])}</strong> (${topFmt[1]}).<br>`:''}
-      ${topTheater?`Most-visited theater <strong>${esc(topTheater[0])}</strong> (${topTheater[1]}).<br>`:''}
-      ${unseenN?`Unseen Screenings: <strong>${unseenN}</strong>.<br>`:''}
-      ${breakEven?`Need about <strong>${breakEven} movie${breakEven>1?'s':''}/month</strong> to break even on the ${money(fee)} pass.`:''}
-    </div></div>`;
+    const rows=[];
+    if(avgRating) rows.push(['Average rating', avgRating.toFixed(1)+' / 5']);
+    if(topFmt) rows.push(['Top format', esc(topFmt[0])+' ('+topFmt[1]+')']);
+    if(topTheater) rows.push(['Top theater', esc(topTheater[0])+' ('+topTheater[1]+')']);
+    if(unseenN) rows.push(['Unseen Screenings', unseenN]);
+    if(breakEven) rows.push(['Break even at', breakEven+' movie'+(breakEven>1?'s':'')+' / month']);
+    html+=`<div class="section-title">Insights ${p.mode==='all'?'':'· '+periodLabel(p)}</div><div class="card" style="padding:4px 18px">${rows.map(r=>`<div class="kv"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>`;
   } else {
-    html+=`<div class="empty-state" style="padding:30px 20px"><div class="big">🍿</div><p>No A-List movies logged ${p.mode==='all'?'yet':'this month'}.</p><p>Tap + to add one.</p></div>`;
+    html+=`<div class="empty-state" style="padding:30px 20px"><div class="big">${IC.film}</div><p>No A-List movies logged ${p.mode==='all'?'yet':'this month'}.</p><p>Tap + to add one.</p></div>`;
   }
   html += studioChartHtml(periodMoviesAll);
   document.getElementById('dashBody').innerHTML=html;
@@ -382,7 +472,7 @@ async function testTmdb(){
   toast('<span class="spin"></span> Testing...');
   try{
     const res=await fetch(`https://api.themoviedb.org/3/movie/693134?api_key=${encodeURIComponent(key)}`);
-    if(res.ok){ toast('Key works ✓'); } else if(res.status===401){ toast('Key rejected (401). Double-check it.'); } else { toast('TMDB error '+res.status); }
+    if(res.ok){ toast('Key works'); } else if(res.status===401){ toast('Key rejected (401). Double-check it.'); } else { toast('TMDB error '+res.status); }
   }catch(e){ toast('Network error reaching TMDB'); }
 }
 function saveTmdb(){ state.settings.tmdbKey=document.getElementById('setTmdb').value.trim(); save(); toast('TMDB key saved'); }
@@ -398,7 +488,7 @@ async function doTmdbSearch(){
     if(!results.length){ box.innerHTML='<div style="padding:8px;color:var(--text-faint);font-size:13px">No matches. Check spelling or enter details manually.</div>'; }
     else { box.innerHTML=results.map(r=>{
       const yr=(r.release_date||'').slice(0,4); const p=posterUrl(r.poster_path,'w92');
-      return `<div class="tmdb-res" onclick="selectTmdb(${r.id})">${p?`<img src="${p}">`:'<div class="ph">🎬</div>'}<div><div class="ti">${esc(r.title)}</div><div class="yr">${yr||''}</div></div></div>`;
+      return `<div class="tmdb-res" onclick="selectTmdb(${r.id})">${p?`<img src="${p}">`:'<div class="ph">'+IC.film.replace(/40/g,'18')+'</div>'}<div><div class="ti">${esc(r.title)}</div><div class="yr">${yr||''}</div></div></div>`;
     }).join(''); }
   }catch(e){ box.innerHTML=''; toast(e.message==='nokey'?'Add your TMDB key in Settings':'TMDB lookup failed'); }
   btn.innerHTML='Find';
@@ -493,7 +583,7 @@ function saveMovie(){
   const id=document.getElementById('editId').value;
   const data={ title, date:document.getElementById('fDate').value||new Date().toISOString().slice(0,10), format:document.getElementById('fFormat').value, theater:document.getElementById('fTheater').value.trim(), value:parseFloat(document.getElementById('fValue').value)||0, runtime:parseInt(document.getElementById('fRuntime').value)||0, rating:pickedStars, notes:document.getElementById('fNotes').value.trim(), poster:document.getElementById('fPoster').value||'', studio:document.getElementById('fStudio').value.trim(), atHome:document.getElementById('fAtHome').value==='1', unseen, guess:document.getElementById('fGuess').value.trim() };
   if(id){ Object.assign(state.movies.find(x=>x.id===id),data); toast('Updated'); }
-  else { state.movies.unshift(Object.assign({id:uid()},data)); toast('Movie logged 🍿'); }
+  else { state.movies.unshift(Object.assign({id:uid()},data)); toast('Movie logged'); }
   save(); closeModal();
   periodIndex=0; document.getElementById('periodLabel').textContent='All Time';
   buildFilters(); renderMovies(); renderDash();
@@ -511,7 +601,7 @@ function buildFilters(){
   let html=`<div class="chip ${currentFilter==='all'?'active':''}" onclick="setFilter('all')">All (${state.movies.length})</div>`;
   html+=`<div class="chip ${currentFilter==='theater'?'active':''}" onclick="setFilter('theater')">Theater (${state.movies.filter(m=>!m.atHome).length})</div>`;
   const alistN=state.movies.filter(isAList).length; if(alistN) html+=`<div class="chip ${currentFilter==='alist'?'active':''}" onclick="setFilter('alist')">A-List (${alistN})</div>`;
-  const unseenN=state.movies.filter(m=>m.unseen).length; if(unseenN) html+=`<div class="chip ${currentFilter==='unseen'?'active':''}" onclick="setFilter('unseen')">🎭 Unseen (${unseenN})</div>`;
+  const unseenN=state.movies.filter(m=>m.unseen).length; if(unseenN) html+=`<div class="chip ${currentFilter==='unseen'?'active':''}" onclick="setFilter('unseen')">Unseen (${unseenN})</div>`;
   formats.forEach(f=>{ const n=state.movies.filter(m=>m.format===f).length; html+=`<div class="chip ${currentFilter===f?'active':''}" onclick="setFilter('${f.replace(/'/g,"\\'")}')">${f} (${n})</div>`; });
   document.getElementById('movieFilters').innerHTML=state.movies.length?html:'';
 }
@@ -523,16 +613,16 @@ function renderMovies(){
   else if(currentFilter==='alist') movies=movies.filter(isAList);
   else if(currentFilter==='unseen') movies=movies.filter(m=>m.unseen);
   else if(currentFilter!=='all') movies=movies.filter(m=>m.format===currentFilter);
-  if(!movies.length){ list.innerHTML=`<div class="empty-state"><div class="big">🎬</div><p><strong>No movies here yet</strong></p><p>Tap + to add the last film you saw.</p></div>`; return; }
+  if(!movies.length){ list.innerHTML=`<div class="empty-state"><div class="big">${IC.film}</div><p><strong>No movies here yet</strong></p><p>Tap + to add the last film you saw.</p></div>`; return; }
   list.innerHTML=movies.map(m=>{
     const dtitle=m.title||(m.unseen?'Unseen Screening':'(untitled)');
     return `
     <div class="card movie-card">
-      <div class="poster">${m.poster?`<img src="${esc(m.poster)}" alt="">`:(m.unseen?'🎭':'🎞️')}</div>
+      <div class="poster">${m.poster?`<img src="${esc(m.poster)}" alt="">`:(m.unseen?IC.mask:IC.film).replace(/40/g,'24')}</div>
       <div class="movie-main">
         <div class="movie-title">${esc(dtitle)}</div>
         <div class="movie-meta"><span>${fmtDate(m.date)}</span>${m.runtime?`<span>· ${fmtHours(m.runtime)}</span>`:''}${m.theater?`<span>· ${esc(m.theater)}</span>`:''}${m.studio?`<span>· ${esc(m.studio)}</span>`:''}</div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${m.unseen?'<span class="badge unseen">🎭 Unseen</span>':''}${m.atHome?'<span class="badge home">Home</span>':`<span class="badge fmt">${esc(m.format)}</span>`}${isAList(m)?'<span class="badge alist">A-List</span>':''}${m.rating?`<span class="stars">${starStr(m.rating)}</span>`:''}</div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${m.unseen?'<span class="badge unseen">Unseen Screening</span>':''}${m.atHome?'<span class="badge home">Home</span>':`<span class="badge fmt">${esc(m.format)}</span>`}${isAList(m)?'<span class="badge alist">A-List</span>':''}${m.rating?`<span class="stars">${starStr(m.rating)}</span>`:''}</div>
         ${(m.unseen&&m.guess)?`<div class="movie-notes" style="font-style:normal">Guessed: ${esc(m.guess)}</div>`:''}
         ${(m.unseen&&!m.title)?`<div class="movie-value" style="color:var(--text-dim)">Not revealed yet. Tap Edit to add the movie.</div>`:''}
         ${(()=>{ if(m.atHome) return ''; if(m.value&&m.value>0) return `<div class="movie-value">${money(m.value)} ticket value</div>`; if(isAList(m)&&state.settings.avgTicket) return `<div class="movie-value" style="color:var(--text-dim)">~${money(state.settings.avgTicket)} est. ticket value</div>`; return ''; })()}
@@ -544,8 +634,8 @@ function renderMovies(){
 
 function renderWatch(){
   const list=document.getElementById('watchList');
-  if(!state.watchlist.length){ list.innerHTML=`<div class="empty-state"><div class="big">📌</div><p><strong>Watchlist is empty</strong></p><p>Add movies you want to catch in theaters.</p><button class="btn" style="max-width:240px;margin:16px auto 0" onclick="openAddWatch()">+ Add a movie</button></div>`; return; }
-  list.innerHTML=state.watchlist.map(w=>`<div class="card" style="display:flex;align-items:center;gap:12px"><div style="font-size:22px">🍿</div><div style="flex:1;font-weight:600">${esc(w.title)}</div><button class="mini-btn go" onclick="markSeen('${w.id}')">Saw it</button><button class="mini-btn danger" onclick="deleteWatch('${w.id}')">✕</button></div>`).join('')+`<button class="btn secondary" style="margin-top:6px" onclick="openAddWatch()">+ Add to watchlist</button>`;
+  if(!state.watchlist.length){ list.innerHTML=`<div class="empty-state"><div class="big">${IC.bookmark}</div><p><strong>Watchlist is empty</strong></p><p>Add movies you want to catch in theaters.</p><button class="btn" style="max-width:240px;margin:16px auto 0" onclick="openAddWatch()">+ Add a movie</button></div>`; return; }
+  list.innerHTML=state.watchlist.map(w=>`<div class="card" style="display:flex;align-items:center;gap:12px"><div style="color:var(--text-faint);display:flex">${IC.bookmark.replace(/40/g,'20')}</div><div style="flex:1;font-weight:600">${esc(w.title)}</div><button class="mini-btn go" onclick="markSeen('${w.id}')">Saw it</button><button class="mini-btn danger" onclick="deleteWatch('${w.id}')">✕</button></div>`).join('')+`<button class="btn secondary" style="margin-top:6px" onclick="openAddWatch()">+ Add to watchlist</button>`;
 }
 
 /* ---------- Theaters ---------- */
@@ -561,7 +651,7 @@ function renderTheaters(){
   let names=allTheaterNames().map(n=>{ const t=findTheater(n); return { name:n, fav:!!(t&&t.favorite), saved:!!t, count:theaterMovieCount(n) }; });
   names.sort((a,b)=> (b.fav-a.fav) || (b.count-a.count) || a.name.localeCompare(b.name));
   let html=`<div class="card" style="display:flex;gap:8px;align-items:center;margin-bottom:14px"><input id="newTheater" placeholder="Add a theater (e.g. AMC Mission Valley)" style="flex:1" onkeydown="if(event.key==='Enter')addTheater()"><button class="btn small" style="width:auto;padding:0 18px" onclick="addTheater()">Add</button></div>`;
-  if(!names.length){ html+=`<div class="empty-state"><div class="big">🎦</div><p><strong>No theaters yet</strong></p><p>Add your regular spots, or they'll appear here as you log movies.</p></div>`; }
+  if(!names.length){ html+=`<div class="empty-state"><div class="big">${IC.ticket}</div><p><strong>No theaters yet</strong></p><p>Add your regular spots, or they'll appear here as you log movies.</p></div>`; }
   else { html+=names.map(t=>{ const safe=t.name.replace(/\\/g,'\\\\').replace(/'/g,"\\'"); return `<div class="card" style="display:flex;align-items:center;gap:12px"><span onclick="toggleFavTheater('${safe}')" style="font-size:23px;cursor:pointer;color:${t.fav?'var(--gold)':'var(--text-faint)'}">${t.fav?'★':'☆'}</span><div style="flex:1"><div style="font-weight:700">${esc(t.name)}</div><div style="color:var(--text-dim);font-size:12.5px">${t.count} movie${t.count!==1?'s':''} logged${t.fav?' · favorite':''}</div></div>${t.saved?`<button class="mini-btn danger" onclick="deleteTheater('${safe}')">✕</button>`:''}</div>`; }).join(''); }
   body.innerHTML=html;
 }
@@ -594,6 +684,99 @@ function studioChartHtml(periodMovies){
   const max=entries[0][1];
   const bars=entries.map(([name,n])=>`<div class="bar-row"><div class="bar-label">${esc(name)}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(8,Math.round((n/max)*100))}%"></div></div><div class="bar-num">${n}</div></div>`).join('');
   return `<div class="card"><div class="section-title" style="margin:0 0 12px">By studio</div>${bars}</div>`;
+}
+
+/* ---------- Stats ---------- */
+let statsMode = 'year', statsYear = null, statsMonth = null;
+function statsYears(){ return [...new Set(state.movies.map(m=>(m.date||'').slice(0,4)).filter(Boolean))].sort(); }
+function statsMonths(){ return [...new Set(state.movies.map(m=>(m.date||'').slice(0,7)).filter(Boolean))].sort(); }
+function setStatsMode(m){ statsMode = m; renderStats(); }
+function stepStats(d){
+  if(statsMode==='year'){ const ys=statsYears(); const i=ys.indexOf(statsYear); statsYear = ys[Math.min(ys.length-1,Math.max(0,i+d))]; }
+  if(statsMode==='month'){ const ms=statsMonths(); const i=ms.indexOf(statsMonth); statsMonth = ms[Math.min(ms.length-1,Math.max(0,i+d))]; }
+  renderStats();
+}
+function barsHtml(title, entries, limit){
+  entries = entries.sort((a,b)=>b[1]-a[1]).slice(0, limit||6);
+  if(!entries.length) return '';
+  const max = entries[0][1];
+  return `<div class="section-title">${title}</div><div class="card">` + entries.map(([k,n])=>`<div class="bar-row"><div class="bar-label">${esc(k)}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(6,Math.round(n/max*100))}%"></div></div><div class="bar-num">${n}</div></div>`).join('') + `</div>`;
+}
+function countBy(list, fn){ const c={}; list.forEach(m=>{ const k=fn(m); if(k) c[k]=(c[k]||0)+1; }); return Object.entries(c); }
+function renderStats(){
+  const body = document.getElementById('statsBody');
+  const ys = statsYears(), ms = statsMonths();
+  if(!state.movies.length){ body.innerHTML = `<div class="empty-state"><div class="big">${IC.film}</div><p><strong>No movies logged yet</strong></p><p>Your stats will show up here.</p></div>`; return; }
+  if(!statsYear || !ys.includes(statsYear)) statsYear = ys[ys.length-1];
+  if(!statsMonth || !ms.includes(statsMonth)) statsMonth = ms[ms.length-1];
+
+  let list, label, prevOk=false, nextOk=false;
+  if(statsMode==='all'){ list = state.movies.slice(); label = 'All time'; }
+  else if(statsMode==='year'){ list = state.movies.filter(m=>(m.date||'').startsWith(statsYear)); label = statsYear; const i=ys.indexOf(statsYear); prevOk=i>0; nextOk=i<ys.length-1; }
+  else { list = state.movies.filter(m=>(m.date||'').startsWith(statsMonth)); label = periodLabel({mode:'month', ym:statsMonth}); const i=ms.indexOf(statsMonth); prevOk=i>0; nextOk=i<ms.length-1; }
+
+  const arrow = (d,ok,dir)=>`<button aria-label="${dir}" ${ok?'':'disabled'} onclick="stepStats(${d})"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${d<0?'M15 6l-6 6 6 6':'M9 6l6 6-6 6'}"/></svg></button>`;
+  let html = `<div class="seg">` + [['all','All time'],['year','Year'],['month','Month']].map(([k,l])=>`<button type="button" class="seg-btn ${statsMode===k?'active':''}" onclick="setStatsMode('${k}')">${l}</button>`).join('') + `</div>`;
+  if(statsMode!=='all') html += `<div class="stats-pill">${arrow(-1,prevOk,'Previous')}<b>${label}</b>${arrow(1,nextOk,'Next')}</div>`;
+
+  if(!list.length){ body.innerHTML = html + `<div class="empty-state"><p>No movies logged in ${label}.</p></div>`; return; }
+
+  const theater = list.filter(m=>!m.atHome), home = list.length - theater.length;
+  const mins = list.reduce((a,m)=>a+(m.runtime||0),0);
+  const rated = list.filter(m=>m.rating);
+  const avgR = rated.length ? rated.reduce((a,m)=>a+m.rating,0)/rated.length : 0;
+  const avgTicket = state.settings.avgTicket||0;
+  const value = theater.filter(isAList).reduce((a,m)=>a+((m.value&&m.value>0)?m.value:avgTicket),0);
+  const withRt = list.filter(m=>m.runtime);
+  const tile = (l,v)=>`<div class="tile"><div class="t-head">${l}</div><div class="t-val">${v}</div></div>`;
+  html += `<div class="card" style="padding:22px;border-radius:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
+    <div><div style="font-size:13px;color:var(--text-dim);font-weight:500">Movies watched</div><div class="a24-hero-n" style="font-size:52px;color:var(--gold);margin-top:8px">${list.length}</div></div>
+    <div style="text-align:right;font-size:13px;color:var(--text-dim);line-height:1.6"><div><strong style="color:var(--text)">${theater.length}</strong> in theaters</div><div><strong style="color:var(--text)">${home}</strong> at home</div></div></div>
+    <div class="tiles">${tile('Hours watched', mins?fmtHours(mins):'–')}${tile('Average rating', avgR?avgR.toFixed(1)+' / 5':'–')}${tile('A-List ticket value', money(value))}${tile('Average runtime', withRt.length?fmtHours(mins/withRt.length):'–')}</div>`;
+
+  // A24 films watched in this period (by watch date)
+  _logged = loggedDates();
+  const a24All = A24_FILMS.map((f,i)=>({t:f[0], y:f[1], d:a24Date(i)}));
+  _logged = null;
+  const inPeriod = o => o.d && (statsMode==='all' || o.d.startsWith(statsMode==='year'?statsYear:statsMonth));
+  const a24p = a24All.filter(inPeriod).sort((a,b)=>b.d.localeCompare(a.d));
+  const a24seenTotal = A24_FILMS.filter((f,i)=>a24Seen(i)).length;
+  const undated = A24_FILMS.filter((f,i)=>a24Seen(i) && !a24Date(i)).length;
+  html += `<div class="section-title" style="display:flex;justify-content:space-between"><span>A24 films</span><span style="letter-spacing:0;text-transform:none;font-weight:500">${a24seenTotal} of ${A24_FILMS.length} seen overall</span></div><div class="card" style="padding:4px 18px">` +
+    `<div class="kv"><span>Watched ${statsMode==='all'?'with a date':'in '+label}</span><span>${a24p.length}</span></div>` +
+    a24p.slice(0,8).map(o=>`<div class="kv"><span style="color:var(--text)!important;font-weight:500">${esc(o.t)}</span><span style="font-weight:500;color:var(--text-dim)">${fmtDate(o.d)}</span></div>`).join('') +
+    (a24p.length>8?`<div class="kv"><span>And ${a24p.length-8} more</span><span></span></div>`:'') +
+    (undated?`<div class="kv"><span style="font-size:12.5px">${undated} seen film${undated>1?'s have':' has'} no date, so ${undated>1?'they aren\'t':'it isn\'t'} counted in any period.</span><span></span></div>`:'') +
+    `</div>`;
+
+  // timeline
+  let buckets;
+  if(statsMode==='all'){ buckets = ys.map(y=>[y.slice(2), list.filter(m=>m.date.startsWith(y)).length]); }
+  else if(statsMode==='year'){ buckets = Array.from({length:12},(_,i)=>{ const k=statsYear+'-'+String(i+1).padStart(2,'0'); return ['JFMAMJJASOND'[i], list.filter(m=>m.date.startsWith(k)).length]; }); }
+  else { const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']; buckets = days.map((d,i)=>[d.slice(0,2), list.filter(m=>((new Date(m.date+'T00:00:00').getDay()+6)%7)===i).length]); }
+  const bmax = Math.max(1, ...buckets.map(b=>b[1]));
+  const cols = `grid-template-columns:repeat(${buckets.length},minmax(0,1fr))`;
+  const ctitle = statsMode==='all' ? 'By year' : statsMode==='year' ? 'By month' : 'By day of the week';
+  html += `<div class="section-title">${ctitle}</div><div class="card" style="padding:18px 14px 14px"><div class="a24-cols" style="${cols}">` +
+    buckets.map(b=>`<div class="a24-col" title="${b[1]}" style="height:${Math.max(4,Math.round(b[1]/bmax*112))}px;background:${b[1]?'var(--gold)':'#2E2E37'}"></div>`).join('') +
+    `</div><div class="a24-yrs" style="${cols}">` + buckets.map(b=>`<span>${b[0]}</span>`).join('') + `</div><div class="a24-yrs" style="${cols};margin-top:2px;color:var(--text-dim)">` + buckets.map(b=>`<span>${b[1]||''}</span>`).join('') + `</div></div>`;
+
+  // breakdowns
+  html += barsHtml('Formats', countBy(theater, m=>m.format));
+  html += barsHtml('Theaters', countBy(theater, m=>m.theater));
+  html += barsHtml('Studios', countBy(list, m=>m.studio));
+  if(rated.length){ html += barsHtml('Ratings', [5,4,3,2,1].map(n=>[n+' star'+(n>1?'s':''), rated.filter(m=>Math.floor(m.rating)===n || (n===1&&m.rating<1)).length]).filter(e=>e[1]), 5); }
+
+  // top rated + extremes
+  const top = rated.slice().sort((a,b)=>b.rating-a.rating || (b.date||'').localeCompare(a.date||'')).slice(0,5);
+  if(top.length) html += `<div class="section-title">Top rated</div><div class="card" style="padding:4px 18px">` + top.map((m,i)=>`<div class="top-row"><span class="n">${i+1}</span><div style="flex:1;min-width:0"><div style="font-weight:600">${esc(m.title||'Unseen Screening')}</div><div style="font-size:12.5px;color:var(--text-faint)">${fmtDate(m.date)}</div></div><span class="stars">${starStr(m.rating)}</span></div>`).join('') + `</div>`;
+  const rows=[];
+  if(withRt.length>1){ const sorted=withRt.slice().sort((a,b)=>b.runtime-a.runtime); rows.push(['Longest', esc(sorted[0].title)+' · '+fmtHours(sorted[0].runtime)]); rows.push(['Shortest', esc(sorted[sorted.length-1].title)+' · '+fmtHours(sorted[sorted.length-1].runtime)]); }
+  const un = list.filter(m=>m.unseen).length; if(un) rows.push(['Unseen Screenings', un]);
+  const dd = countBy(list, m=>m.date).sort((a,b)=>b[1]-a[1])[0]; if(dd && dd[1]>1) rows.push(['Busiest day', fmtDate(dd[0])+' · '+dd[1]+' movies']);
+  if(rows.length) html += `<div class="section-title">Notes</div><div class="card" style="padding:4px 18px">${rows.map(r=>`<div class="kv"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>`;
+
+  body.innerHTML = html;
 }
 
 /* ---------- Letterboxd import ---------- */
@@ -670,6 +853,90 @@ function exportData(){ const blob=new Blob([JSON.stringify(state,null,2)],{type:
 function importData(e){ const file=e.target.files[0]; if(!file)return; const r=new FileReader(); r.onload=ev=>{ try{ const data=JSON.parse(ev.target.result); if(!data.movies)throw 0; if(!confirm('Replace your current data with this backup?'))return; state=data; state.settings=Object.assign({},defaultState.settings,state.settings||{}); save(); buildFilters(); renderMovies(); renderWatch(); renderDash(); toast('Backup restored'); }catch(err){ toast('Could not read that file'); } }; r.readAsText(file); e.target.value=''; }
 
 /* ---------- Init ---------- */
+/* ---------- A24 films (films only, from A24 Films and Shows Seen Tracker.xlsx) ---------- */
+// Each entry: [title, year, seen on Letterboxd in the original spreadsheet]
+// Your own changes are stored in state.a24 and override the seed flag.
+const A24_FILMS = [["A Glimpse Inside the Mind of Charles Swan III", 2013, false], ["Spring Breakers", 2013, true], ["Ginger & Rosa", 2013, false], ["The Bling Ring", 2013, true], ["The Spectacular Now", 2013, false], ["Enemy", 2014, false], ["Under the Skin", 2014, false], ["Locke", 2014, false], ["Obvious Child", 2014, false], ["The Rover", 2014, false], ["Life After Beth", 2014, false], ["Tusk", 2014, false], ["Laggies", 2014, false], ["Revenge of the Green Dragons", 2014, false], ["The Captive", 2014, false], ["A Most Violent Year", 2014, false], ["Son of a Gun", 2015, false], ["While We're Young", 2015, false], ["Cut Bank", 2015, false], ["Ex Machina", 2015, false], ["Slow West", 2015, false], ["Barely Lethal", 2015, false], ["Amy", 2015, false], ["The End of the Tour", 2015, false], ["Dark Places", 2015, false], ["Mississippi Grind", 2015, false], ["Room", 2015, false], ["Mojave", 2016, false], ["The Witch", 2016, true], ["Remember", 2016, false], ["Krisha", 2016, false], ["Green Room", 2016, false], ["The Adderall Diaries", 2016, false], ["The Lobster", 2016, true], ["De Palma", 2016, false], ["Swiss Army Man", 2016, true], ["Equals", 2016, false], ["Into the Forest", 2016, false], ["Morris from America", 2016, false], ["The Sea of Trees", 2016, false], ["American Honey", 2016, false], ["Moonlight", 2016, false], ["Oasis: Supersonic", 2016, false], ["The Monster", 2016, false], ["20th Century Women", 2016, false], ["Trespass Against Us", 2017, false], ["The Blackcoat's Daughter", 2017, false], ["Free Fire", 2017, false], ["The Lovers", 2017, false], ["The Exception", 2017, false], ["It Comes at Night", 2017, true], ["A Ghost Story", 2017, false], ["Menashe", 2017, false], ["Good Time", 2017, true], ["Woodshock", 2017, false], ["The Florida Project", 2017, false], ["The Killing of a Sacred Deer", 2017, false], ["Lady Bird", 2017, true], ["The Disaster Artist", 2017, true], ["The Ballad of Lefty Brown", 2017, false], ["The Vanishing of Sidney Hall", 2018, false], ["The Last Movie Star", 2018, false], ["Lean on Pete", 2018, false], ["Backstabbing for Beginners", 2018, false], ["First Reformed", 2018, false], ["How to Talk to Girls at Parties", 2018, false], ["Hereditary", 2018, true], ["Woman Walks Ahead", 2018, false], ["Eighth Grade", 2018, true], ["Hot Summer Nights", 2018, false], ["Never Goin' Back", 2018, false], ["A Prayer Before Dawn", 2018, false], ["Slice", 2018, false], ["The Children Act", 2018, false], ["Mid90s", 2018, false], ["Outlaws", 2019, false], ["The Hole in the Ground", 2019, false], ["Climax", 2019, false], ["Gloria Bell", 2019, false], ["High Life", 2019, false], ["Native Son", 2019, false], ["Under the Silver Lake", 2019, false], ["The Souvenir", 2019, false], ["The Last Black Man in San Francisco", 2019, false], ["Midsommar", 2019, true], ["The Farewell", 2019, false], ["Skin", 2019, false], ["Share", 2019, false], ["The Death of Dick Long", 2019, false], ["Low Tide", 2019, false], ["The Lighthouse", 2019, true], ["The Elephant Queen", 2019, false], ["The Kill Team", 2019, false], ["Waves", 2019, false], ["In Fabric", 2019, false], ["Uncut Gems", 2019, true], ["First Cow", 2020, false], ["Boys State", 2020, false], ["On the Rocks", 2020, false], ["Saint Maud", 2021, false], ["Minari", 2021, false], ["False Positive", 2021, false], ["Zola", 2021, false], ["Val", 2021, false], ["The Green Knight", 2021, false], ["Lamb", 2021, true], ["The Souvenir Part II", 2021, false], ["C'mon C'mon", 2021, false], ["The Humans", 2021, false], ["Red Rocket", 2021, false], ["The Tragedy of Macbeth", 2021, false], ["The Sky Is Everywhere", 2022, false], ["After Yang", 2022, false], ["X", 2022, true], ["Everything Everywhere All at Once", 2022, true], ["Men", 2022, false], ["Elizabeth: A Portrait in Parts", 2022, false], ["Marcel the Shell with Shoes On", 2022, false], ["Bodies Bodies Bodies", 2022, true], ["Funny Pages", 2022, false], ["Pearl", 2022, true], ["Instinct", 2022, false], ["God's Creatures", 2022, false], ["Stars at Noon", 2022, false], ["Aftersun", 2022, false], ["Causeway", 2022, false], ["The Inspection", 2022, false], ["White Noise", 2022, false], ["Close", 2022, false], ["The Eternal Daughter", 2022, false], ["The Whale", 2022, false], ["This Place Rules", 2022, false], ["When You Finish Saving the World", 2023, false], ["Sharper", 2023, false], ["Pi", 2023, false], ["Showing Up", 2023, false], ["Beau Is Afraid", 2023, false], ["You Hurt My Feelings", 2023, false], ["Past Lives", 2023, false], ["Earth Mama", 2023, false], ["The Deepest Breath", 2023, false], ["Stephen Curry: Underrated", 2023, false], ["Talk to Me", 2023, false], ["Medusa Deluxe", 2023, false], ["Stop Making Sense", 2023, false], ["Dicks: The Musical", 2023, false], ["Priscilla", 2023, true], ["All Dirt Roads Taste of Salt", 2023, false], ["Dream Scenario", 2023, false], ["The Zone of Interest", 2023, false], ["The Iron Claw", 2023, true], ["Occupied City", 2023, false], ["Jerry Lee Lewis: Trouble in Mind", 2024, false], ["My Mercury", 2024, false], ["Open Wide", 2024, false], ["Problemista", 2024, false], ["Love Lies Bleeding", 2024, false], ["Steve! (Martin): A Documentary in 2 Pieces", 2024, false], ["Civil War", 2024, false], ["I Saw the TV Glow", 2024, false], ["The Sixth", 2024, false], ["Tuesday", 2024, false], ["Janet Planet", 2024, false], ["MaXXXine", 2024, true], ["Sing Sing", 2024, false], ["The Front Room", 2024, false], ["Look into My Eyes", 2024, false], ["A Different Man", 2024, false], ["The Last of the Sea Women", 2024, false], ["We Live in Time", 2024, false], ["Heretic", 2024, false], ["Queer", 2024, false], ["Y2K", 2024, false], ["The Brutalist", 2024, false], ["Babygirl", 2024, false], ["Parthenope", 2025, false], ["On Becoming a Guinea Fowl", 2025, false], ["Opus", 2025, true], ["Death of a Unicorn", 2025, true], ["Warfare", 2025, false], ["The Legend of Ochi", 2025, false], ["Friendship", 2025, false], ["Bring Her Back", 2025, false], ["Materialists", 2025, false], ["Sorry, Baby", 2025, false], ["Eddington", 2025, false], ["Architecton", 2025, false], ["Highest 2 Lowest", 2025, false], ["Ne Zha 2", 2025, false], ["The Smashing Machine", 2025, false], ["If I Had Legs I'd Kick You", 2025, false], ["Eternity", 2025, false], ["Marty Supreme", 2025, false], ["The Moment", 2026, false], ["Pillion", 2026, false], ["How to Make a Killing", 2026, false], ["André Is an Idiot", 2026, false], ["Undertone", 2026, true], ["Marc by Sofia", 2026, false], ["The Drama", 2026, true], ["Mother Mary", 2026, true], ["Backrooms", 2026, true], ["The Death of Robin Hood", 2026, false], ["The Invite", 2026, true], ["Tony", 2026, true], ["Onslaught", 2026, false], ["Primetime", 2026, true], ["Misty Green", 2026, true], ["You Can See Everything", 2026, true], ["Club Kid", 2026, true], ["Nuisance Bear", 2026, false], ["The Debut", 2026, true]];
+let a24Filter = 'all';
+
+function normTitle(t){ return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim(); }
+// Earliest date each title was logged in My Movies (so logging an A24 film ticks it here too)
+function loggedDates(){ const d={}; state.movies.forEach(m=>{ const k=normTitle(m.title); if(k && m.date && (!d[k] || m.date<d[k])) d[k]=m.date; }); return d; }
+let _logged = null;
+function a24Seen(i){
+  const t = A24_FILMS[i][0];
+  const ov = state.a24 || {};
+  if(t in ov) return !!ov[t];
+  if(A24_FILMS[i][2]) return true;
+  return !!(_logged || loggedDates())[normTitle(t)];
+}
+// Watch date: one you set, else the date you logged it in My Movies, else none
+function a24Date(i){
+  const t = A24_FILMS[i][0];
+  if(!a24Seen(i)) return '';
+  const v = (state.a24Dates||{})[t];
+  if(v === 'none') return '';   // you chose "No date": seen, but not counted in any period
+  return v || (_logged || loggedDates())[normTitle(t)] || '';
+}
+function todayISO(){ return new Date().toLocaleDateString('en-CA'); }
+function setA24Date(i, v){ const t=A24_FILMS[i][0]; state.a24Dates=state.a24Dates||{}; state.a24Dates[t] = v || 'none'; save(); renderA24(); toast(v?'Watch date saved':'Set to no date'); }
+function pickA24Date(i){ const el=document.getElementById('a24d'+i); if(!el) return; try{ el.showPicker(); }catch(e){ el.focus(); el.click(); } }
+function setA24Filter(k){ a24Filter = k; renderA24(); }
+function toggleA24(i){
+  const t = A24_FILMS[i][0];
+  state.a24 = state.a24 || {};
+  const now = !a24Seen(i);
+  state.a24[t] = now;
+  state.a24Dates = state.a24Dates || {};
+  if(now && !a24Date(i)) state.a24Dates[t] = todayISO();
+  if(!now) delete state.a24Dates[t];
+  save();
+  renderA24();
+  toast(now ? 'Marked as seen' : 'Marked as not seen');
+}
+function renderA24(){
+  _logged = loggedDates();
+  const total = A24_FILMS.length;
+  const seenCount = A24_FILMS.filter((f,i)=>a24Seen(i)).length;
+  const pct = total ? Math.round(seenCount / total * 1000) / 10 : 0;
+  const yearsAsc = [...new Set(A24_FILMS.map(f=>f[1]))].sort((a,b)=>a-b);
+  const per = yearsAsc.map(y=>({ y, all: A24_FILMS.filter(f=>f[1]===y).length, seen: A24_FILMS.filter((f,i)=>f[1]===y && a24Seen(i)).length }));
+  const maxAll = Math.max(1, ...per.map(o=>o.all));
+  const cols = `grid-template-columns:repeat(${per.length},minmax(0,1fr))`;
+
+  let html = `<div class="card" style="padding:22px;border-radius:24px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+      <div><div style="font-size:13px;color:var(--text-dim);font-weight:500">Seen</div>
+        <div class="a24-hero-n" style="margin-top:8px"><span style="font-size:52px;color:var(--gold)">${seenCount}</span><span style="font-size:24px;color:var(--text-faint)"> / ${total}</span></div></div>
+      <div style="text-align:right"><div class="a24-hero-n" style="font-size:26px">${pct}%</div><div style="font-size:12.5px;color:var(--text-faint);margin-top:2px">${total-seenCount} to go</div></div>
+    </div>
+    <div class="progress-bar" style="margin-top:18px"><div class="progress-fill" style="width:${pct}%"></div></div>
+  </div>`;
+
+  html += `<div class="section-title" style="display:flex;justify-content:space-between;align-items:center"><span>By release year</span><span style="display:flex;align-items:center;gap:6px;letter-spacing:0;text-transform:none;font-weight:500"><span style="width:8px;height:8px;border-radius:2px;background:var(--gold)"></span>Seen<span style="width:8px;height:8px;border-radius:2px;background:#2E2E37;margin-left:6px"></span>Released</span></div>
+  <div class="card" style="padding:18px 14px 14px"><div class="a24-cols" style="${cols}">` +
+    per.map(o=>`<div class="a24-col" title="${o.y}: ${o.seen} of ${o.all}" style="height:${Math.max(6,Math.round(o.all/maxAll*112))}px"><div style="height:${Math.round(o.seen/maxAll*112)}px"></div></div>`).join('') +
+    `</div><div class="a24-yrs" style="${cols}">` + per.map(o=>`<span>${String(o.y).slice(2)}</span>`).join('') + `</div></div>`;
+
+  html += `<div class="seg" style="margin-top:24px">` +
+    [['all','All '+total],['unseen','To watch'],['seen','Seen']].map(([k,l])=>
+      `<button type="button" class="seg-btn ${a24Filter===k?'active':''}" onclick="setA24Filter('${k}')">${l}</button>`).join('') + `</div>`;
+
+  const list = A24_FILMS.map((f,i)=>({f, i, s: a24Seen(i), d: a24Date(i)}))
+    .filter(o => a24Filter==='all' || (a24Filter==='seen') === o.s);
+  const years = [...new Set(list.map(o=>o.f[1]))].sort((a,b)=>b-a);
+  html += years.map(y=>{
+    const items = list.filter(o=>o.f[1]===y).sort((a,b)=>a.f[0].localeCompare(b.f[0]));
+    const yr = per.find(o=>o.y===y);
+    return `<div class="a24-group"><b>${y}</b><span>${yr.seen} of ${yr.all} seen</span></div><div class="a24-list">` +
+      items.map(o=>`<div class="a24-row"><div style="min-width:0;padding:9px 0"><div>${esc(o.f[0])}</div>${o.s?`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="position:relative;display:inline-block"><button type="button" class="a24-when" onclick="pickA24Date(${o.i})">${o.d?'Seen '+fmtDate(o.d):'No date · <span style="color:var(--gold)">Add date</span>'}</button><input type="date" id="a24d${o.i}" value="${o.d}" max="${todayISO()}" onchange="setA24Date(${o.i},this.value)" aria-label="Watch date for ${esc(o.f[0])}" style="position:absolute;inset:0;opacity:0;width:100%;padding:0;border:none;pointer-events:none"></div>${o.d?`<button type="button" class="a24-when" onclick="setA24Date(${o.i},'')">No date</button>`:''}</div>`:''}</div><button class="a24-tick ${o.s?'on':''}" aria-label="${o.s?'Seen: ':'Mark seen: '}${esc(o.f[0])}" onclick="toggleA24(${o.i})"><span>${o.s?IC_CHECK:''}</span></button></div>`).join('') + `</div>`;
+  }).join('') || '<div class="empty-state"><p>No films here.</p></div>';
+
+  document.getElementById('a24Body').innerHTML = html;
+  _logged = null;
+}
+const IC_CHECK = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
 function init(){
   document.getElementById('modalBg').addEventListener('click', e=>{ if(e.target.id==='modalBg') closeModal(); });
   document.getElementById('periodLabel').textContent='All Time';
