@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36066737/README.md)
 # My Movie Tracker
 
 A personal web app for tracking movies seen in theaters and AMC A-List savings.
@@ -22,7 +21,7 @@ autofill and Letterboxd import. All data is stored locally in your browser, no a
   - "No date" keeps a film marked as seen without a date, so it counts toward the overall
     total but not toward any period on the Stats page.
   - A24 films logged in Movies are ticked automatically, dated from when they were logged.
-- **Watchlist** and **Theaters:** movies to catch and your regular theaters (star favorites).
+- **Watchlist:** movies you want to catch.
 - **Settings** (top left button): A-List fee and start date, average ticket price, weekly
   limit, TMDB key, Letterboxd import, and backup export/import.
 
