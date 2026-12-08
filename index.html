@@ -182,6 +182,8 @@
   .seg { border-radius: 14px; } .seg-btn { border-radius: 10px; }
   .empty-state .big { opacity: .6; display: flex; justify-content: center; }
   .btn { box-shadow: none !important; }
+  .btn:not(.secondary) { background: var(--gold); color: #1A1206; }
+  input, select { color-scheme: dark; }
   nav { background: rgba(15,15,19,.96); border-top-color: #1E1E25; }
   nav button { color: var(--text-faint); font-size: 11px; }
   nav button .ic { height: 22px; display: flex; align-items: center; }
@@ -275,6 +277,15 @@
 </div>
 
 <!-- ADD/EDIT MODAL -->
+<div class="modal-bg" id="a24Sheet" onclick="if(event.target.id==='a24Sheet')closeA24Sheet()">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 id="a24SheetTitle">Watch date</h2>
+    <label class="field"><span class="lt">When did you watch it?</span><input type="date" id="a24SheetDate"></label>
+    <button class="btn" onclick="saveA24Sheet()">Save date</button>
+    <div class="row2" style="margin-top:10px"><button class="btn secondary" onclick="noDateA24Sheet()">No date</button><button class="btn secondary" onclick="closeA24Sheet()">Cancel</button></div>
+  </div>
+</div>
 <div class="modal-bg" id="modalBg">
   <div class="modal">
     <div class="modal-handle"></div>
@@ -894,7 +905,17 @@ function linkA24(title){
 }
 function todayISO(){ return new Date().toLocaleDateString('en-CA'); }
 function setA24Date(i, v){ const t=A24_FILMS[i][0]; state.a24Dates=state.a24Dates||{}; state.a24Dates[t] = v || 'none'; save(); renderA24(); toast(v?'Watch date saved':'Set to no date'); }
-function pickA24Date(i){ const el=document.getElementById('a24d'+i); if(!el) return; try{ el.showPicker(); }catch(e){ el.focus(); el.click(); } }
+let a24SheetIdx = -1;
+function pickA24Date(i){
+  a24SheetIdx = i;
+  document.getElementById('a24SheetTitle').textContent = A24_FILMS[i][0];
+  const el = document.getElementById('a24SheetDate');
+  el.max = todayISO(); el.value = a24Date(i) || todayISO();
+  document.getElementById('a24Sheet').classList.add('open');
+}
+function closeA24Sheet(){ document.getElementById('a24Sheet').classList.remove('open'); a24SheetIdx = -1; }
+function saveA24Sheet(){ const v=document.getElementById('a24SheetDate').value; if(!v){ toast('Pick a date first'); return; } const i=a24SheetIdx; closeA24Sheet(); setA24Date(i, v); }
+function noDateA24Sheet(){ const i=a24SheetIdx; closeA24Sheet(); setA24Date(i, ''); }
 function setA24Filter(k){ a24Filter = k; renderA24(); }
 function toggleA24(i){
   const t = A24_FILMS[i][0];
@@ -944,7 +965,7 @@ function renderA24(){
     const yr = per.find(o=>o.y===y);
     return `<div class="a24-group"><b>${y}</b><span>${yr.seen} of ${yr.all} seen</span></div><div class="a24-list">` +
       items.map(o=>`<div class="a24-row" style="position:relative">${o.s
-        ? `<button type="button" class="a24-main" onclick="pickA24Date(${o.i})" aria-label="${o.d?'Change':'Add'} watch date for ${esc(o.f[0])}"><span class="a24-t">${esc(o.f[0])}</span><span class="a24-when">${o.d?'Seen '+fmtDate(o.d):'No date · <span style="color:var(--gold)">Tap to add a date</span>'}</span></button><input type="date" id="a24d${o.i}" value="${o.d}" max="${todayISO()}" onchange="setA24Date(${o.i},this.value)" tabindex="-1" aria-hidden="true" style="position:absolute;left:0;bottom:6px;width:1px;height:1px;opacity:0;padding:0;border:none;pointer-events:none">${o.d?`<button type="button" class="a24-when a24-clear" onclick="setA24Date(${o.i},'')">No date</button>`:''}`
+        ? `<button type="button" class="a24-main" onclick="pickA24Date(${o.i})" aria-label="${o.d?'Change':'Add'} watch date for ${esc(o.f[0])}"><span class="a24-t">${esc(o.f[0])}</span><span class="a24-when">${o.d?'Seen '+fmtDate(o.d):'No date · <span style="color:var(--gold)">Tap to add a date</span>'}</span></button>${o.d?`<button type="button" class="a24-when a24-clear" onclick="setA24Date(${o.i},'')">No date</button>`:''}`
         : `<div class="a24-main"><span class="a24-t">${esc(o.f[0])}</span></div>`}<button class="a24-tick ${o.s?'on':''}" aria-label="${o.s?'Seen: ':'Mark seen: '}${esc(o.f[0])}" onclick="toggleA24(${o.i})"><span>${o.s?IC_CHECK:''}</span></button></div>`).join('') + `</div>`;
   }).join('') || '<div class="empty-state"><p>No films here.</p></div>';
 
